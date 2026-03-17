@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Playfair Display';
+  --font-body: 'DM Sans';
+  --font-mono: 'DM Mono';
+
+  /* Light mode */
+  --accent: #1a6b4a;
+  --accent-hover: #145a3d;
+  --surface: #fafaf8;
+  --surface-raised: #ffffff;
+  --surface-border: #e8e5e0;
+  --ink: #1a1a18;
+  --ink-muted: #5a5a54;
+  --ink-faint: #a8a89e;
+  --bg: #fafaf8;
+}
+
+.dark {
+  --accent: #3db87a;
+  --accent-hover: #4dcc8a;
+  --surface: #111210;
+  --surface-raised: #1c1e1a;
+  --surface-border: #2a2d26;
+  --ink: #f0efea;
+  --ink-muted: #a8a89e;
+  --ink-faint: #5a5a54;
+  --bg: #111210;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body), sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display), serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--surface-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-faint); }
+
+/* Selection */
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+/* Noise texture overlay */
+.noise::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* Utility animations */
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+.animate-delay-600 { animation-delay: 600ms; }
+.opacity-0-init { opacity: 0; }
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium text-sm
+           transition-all duration-200 cursor-pointer select-none;
+    background: var(--accent);
+    color: white;
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px -4px color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium text-sm
+           transition-all duration-200 cursor-pointer select-none border;
+    border-color: var(--surface-border);
+    color: var(--ink);
+  }
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .card {
+    background: var(--surface-raised);
+    border: 1px solid var(--surface-border);
+    @apply rounded-2xl overflow-hidden transition-all duration-300;
+  }
+  .card:hover {
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--surface-border));
+    box-shadow: 0 16px 48px -12px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+  }
+  .section-container {
+    @apply max-w-6xl mx-auto px-6 py-20;
+  }
+  .section-label {
+    @apply text-xs font-mono uppercase tracking-widest mb-3;
+    color: var(--accent);
+  }
+  .section-title {
+    @apply text-4xl md:text-5xl font-display font-bold leading-tight;
+    color: var(--ink);
+  }
+  .section-subtitle {
+    @apply text-lg leading-relaxed mt-4 max-w-2xl;
+    color: var(--ink-muted);
+  }
+}
