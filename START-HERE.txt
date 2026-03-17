@@ -1,0 +1,122 @@
+============================================
+  PORTFOLIO — QUICK START GUIDE (WINDOWS)
+============================================
+
+STEP 1 — EXTRACT THIS ZIP
+--------------------------
+Right-click portfolio.zip → Extract All
+Save somewhere easy like Desktop or Documents
+
+
+STEP 2 — INSTALL REQUIRED SOFTWARE (if not already installed)
+--------------------------------------------------------------
+a) Node.js  → https://nodejs.org  (download LTS version)
+b) Git      → https://git-scm.com/download/win
+c) VS Code  → https://code.visualstudio.com
+
+After installing, restart your computer.
+
+
+STEP 3 — OPEN IN VS CODE
+-------------------------
+Right-click the "portfolio" folder → Open with Code
+(or open VS Code → File → Open Folder → select portfolio)
+
+
+STEP 4 — OPEN TERMINAL IN VS CODE
+-----------------------------------
+Press Ctrl + ` (backtick key, top-left of keyboard)
+
+
+STEP 5 — INSTALL DEPENDENCIES
+------------------------------
+Type in the terminal:
+  npm install
+
+
+STEP 6 — SET UP ENVIRONMENT FILE
+----------------------------------
+In the terminal:
+  copy .env.local.example .env.local
+
+Then open .env.local and fill in your Supabase keys.
+Get them from: supabase.com → your project → Settings → API
+
+
+STEP 7 — SET UP SUPABASE DATABASE
+-----------------------------------
+1. Go to supabase.com → your project
+2. Click "SQL Editor" in the left sidebar
+3. Open the file "supabase-setup.sql" from this folder
+4. Copy ALL the contents and paste into the SQL Editor
+5. Click "Run"
+6. Then go to Authentication → Users → Add User
+   (create your admin login here)
+
+
+STEP 8 — TEST LOCALLY (optional)
+----------------------------------
+In the terminal:
+  npm run dev
+
+Open browser → http://localhost:3000
+Press Ctrl+C to stop when done.
+
+
+STEP 9 — PUSH TO GITHUB
+------------------------
+1. Go to github.com → sign in (or create account)
+2. Click + → New Repository
+3. Name it: portfolio
+4. Leave all boxes UNCHECKED
+5. Click Create Repository
+6. Copy the URL (looks like https://github.com/yourname/portfolio.git)
+
+Then double-click the file: PUSH-TO-GITHUB.bat
+Follow the on-screen prompts.
+
+Note: When asked for password, use a Personal Access Token:
+  GitHub → Settings → Developer Settings →
+  Personal Access Tokens → Tokens (classic) →
+  Generate new token → check "repo" → copy token
+
+
+STEP 10 — DEPLOY ON VERCEL
+---------------------------
+1. Go to vercel.com → Sign up with GitHub
+2. Click "Add New Project"
+3. Select your portfolio repository → Import
+4. Add these Environment Variables:
+   - NEXT_PUBLIC_SUPABASE_URL       (your supabase URL)
+   - NEXT_PUBLIC_SUPABASE_ANON_KEY  (your anon key)
+   - SUPABASE_SERVICE_ROLE_KEY      (your service role key)
+   - NEXT_PUBLIC_SITE_URL           (your vercel URL after deploy)
+5. Click Deploy → wait ~2 minutes → YOU'RE LIVE! 🚀
+
+
+============================================
+  AFTER DEPLOYMENT — MAKING CHANGES
+============================================
+
+Whenever you edit your portfolio:
+1. Open VS Code terminal
+2. Run:
+   git add .
+   git commit -m "your change description"
+   git push
+
+Vercel will auto-redeploy in seconds.
+
+
+============================================
+  PERSONALISE YOUR CONTENT
+============================================
+
+Open: lib/config.ts
+Change: your name, title, bio, skills, services,
+        email, location, social links, projects
+
+That one file controls most of the content
+across the entire site.
+
+============================================
